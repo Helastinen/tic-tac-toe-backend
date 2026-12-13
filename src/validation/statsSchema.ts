@@ -14,5 +14,10 @@ export const createGameHistorySchema = z.object({
     "completed_with_tie"
   ]),
   isSinglePlayerGame: z.boolean(),
-  computerWon: z.boolean().optional()
+  computerWon: z.boolean().optional(),
+  difficulty: z.enum([
+    "Easy",
+    "Medium",
+    "Hard"
+  ]).optional()
 }).strict();

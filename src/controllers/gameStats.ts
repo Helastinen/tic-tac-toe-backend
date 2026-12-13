@@ -2,11 +2,12 @@ import express, { Request, Response, NextFunction } from "express";
 import { HydratedDocument } from "mongoose";
 
 import GameHistoryModel from "../models/gameHistory";
-import { GameHistory } from "../types/gameHistory";
-import { aggregateTotalStats, defaultTotalStats } from "../services/totalStats";
+import { aggregateTotalStats } from "../services/stats/totalStats";
 import { validate } from "../utils/middleware";
 import { createGameHistorySchema } from "../validation/statsSchema";
 import { gameHistoryLimiter } from "../utils/rateLimiter";
+import { defaultTotalStats } from "../services/stats/totalStats";
+import { GameHistory } from "../types/gameHistory";
 
 const gameStatsRouter = express.Router();
 

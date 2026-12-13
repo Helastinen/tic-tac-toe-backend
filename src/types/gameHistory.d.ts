@@ -1,3 +1,5 @@
+import { Difficulty } from "./difficulty";
+
 export interface GameHistory {
   playerOne: string;
   playerTwo: string;
@@ -7,6 +9,7 @@ export interface GameHistory {
   status: string;
   isSinglePlayerGame: boolean;
   computerWon?: boolean;
+  difficulty?: Difficulty;
   // Mongoose-added fields
   _id: ObjectId;
   __v?: number;
