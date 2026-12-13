@@ -1,3 +1,4 @@
+### Two player game
 POST http://localhost:3001/api/gamehistory
 Content-Type: application/json
 
@@ -9,4 +10,20 @@ Content-Type: application/json
   "gameLengthInMoves": 7,
   "status": "completed_with_winner",
   "isSinglePlayerGame": false
+}
+
+### Solo game
+POST http://localhost:3001/api/gamehistory
+Content-Type: application/json
+
+{
+  "playerOne": "Alice",
+  "playerTwo": "computer",
+  "winnerName": "computer",
+  "winningMark": "O",
+  "gameLengthInMoves": 9,
+  "status": "completed_with_winner",
+  "isSinglePlayerGame": true,
+  "computerWon": true,
+  "difficulty": "Medium"
 }
