@@ -18,6 +18,24 @@ export const buildSoloGameStatsFromBuckets = (stats: RawAggregateResult): SoloGa
   const medium = stats.soloGames.find(g => g._id === "Medium");
   const hard = stats.soloGames.find(g => g._id === "Hard");
 
+  const calculateAverageGameLength = (): number => {
+    const totalSoloGames =
+      (easy?.totalGames ?? 0) +
+      (medium?.totalGames ?? 0) +
+      (hard?.totalGames ?? 0);
+
+    const averageGameLength: number =
+      totalSoloGames === 0
+        ? 0
+        : (
+            ((easy?.averageGameLength ?? 0) * (easy?.totalGames ?? 0)) +
+            ((medium?.averageGameLength ?? 0) * (medium?.totalGames ?? 0)) +
+            ((hard?.averageGameLength ?? 0) * (hard?.totalGames ?? 0))
+          ) / totalSoloGames;
+
+    return averageGameLength;
+  }
+
   return {
     summary: {
       totalSoloGames:
@@ -45,7 +63,7 @@ export const buildSoloGameStatsFromBuckets = (stats: RawAggregateResult): SoloGa
         (medium?.aborted ?? 0) +
         (hard?.aborted ?? 0),
 
-      averageGameLength: 0, // calculate later if desired
+      averageGameLength: calculateAverageGameLength()
     },
 
     easy: easy
