@@ -33,7 +33,7 @@ export const buildSoloGameStatsFromBuckets = (stats: RawAggregateResult): SoloGa
             ((hard?.averageGameLength ?? 0) * (hard?.totalGames ?? 0))
           ) / totalSoloGames;
 
-    return averageGameLength;
+    return Number(averageGameLength.toFixed(2));
   }
 
   return {
