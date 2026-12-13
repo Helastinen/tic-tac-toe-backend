@@ -5,6 +5,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 const mongoose_1 = __importDefault(require("mongoose"));
 const constants_1 = require("../constants");
+const difficulty_1 = require("../types/difficulty");
 // GameHistory schema
 const gameHistorySchema = new mongoose_1.default.Schema({
     playerOne: { type: String, required: true, match: constants_1.allowedChars, minLength: 3, maxLength: 20 },
@@ -12,12 +13,27 @@ const gameHistorySchema = new mongoose_1.default.Schema({
     winnerName: { type: String, required: false, match: constants_1.allowedChars, minLength: 3, maxLength: 20 },
     winningMark: { type: String, required: false, enum: ["X", "O"] },
     // Game can not be won before turn 5
-    winningMove: { type: Number, required: false, min: 5, max: 9 },
-    status: { type: String, required: true, enum: [
+    gameLengthInMoves: { type: Number, required: false, min: 5, max: 9 },
+    status: {
+        type: String,
+        required: true,
+        enum: [
             "aborted",
             "completed_with_winner",
             "completed_with_tie"
-        ] },
+        ]
+    },
+    isSinglePlayerGame: { type: Boolean, required: true },
+    computerWon: { type: Boolean, required: false },
+    difficulty: {
+        type: String,
+        required: false,
+        enum: [
+            difficulty_1.Difficulty.easy,
+            difficulty_1.Difficulty.medium,
+            difficulty_1.Difficulty.hard
+        ]
+    }
 });
 // remove redundant ids from response
 gameHistorySchema.set("toJSON", {

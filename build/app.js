@@ -25,11 +25,11 @@ parsed.password = "*****";
 // Connect using IPv4
 logger_1.default.info("connecting to ", parsed.toString());
 mongoose_1.default.connect(url, { family: 4 })
-    .then(() => logger_1.default.info(`connected to MongoDB ${url}`))
+    .then(() => logger_1.default.info(`connected to MongoDB ${parsed}`))
     .catch((error) => logger_1.default.error("error connecting to MongoDB: ", error.message));
-// Middleware
+/* === Middleware === */
 app.use((0, helmet_1.default)()); // Security headers
-app.use(express_1.default.static("dist")); // serve static content from "dist" folder, that has FE
+app.use(express_1.default.static("dist")); // serve static content from "dist" folder, that has compiled frontend build
 app.use(express_1.default.json()); // parses incoming requests with a JSON body
 app.use(middleware_1.requestLogger);
 app.use((0, morgan_1.default)("tiny")); // logging network traffic
